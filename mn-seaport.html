@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><title>mn seaport</title>
+<body style="font:13px monospace;background:#111;color:#0f0;padding:8px">
+<div id="o">setApprovalForAll on BAYC — spender Seaport 1.5 (known, not empty)</div>
+<button id="tx" style="font-size:20px;padding:14px">Send setApprovalForAll</button>
+<pre id="s" style="white-space:pre-wrap"></pre>
+<script>
+const BAYC="0xBC4CA0EdA7647A8aB7C2061c2E118A18a936f13D";
+const SPENDER="0x00000000000000ADc04C56Bf30aC9d3c0aAF14dC";
+const pad=a=>a.toLowerCase().replace(/^0x/,"").padStart(64,"0");
+const log=t=>{document.getElementById("s").textContent+="\n"+t;};
+document.getElementById("tx").onclick=async()=>{
+  try{
+    const from=(await window.ethereum.request({method:"eth_requestAccounts"}))[0];
+    const data="0xa22cb465"+pad(SPENDER)+"0".repeat(63)+"1";
+    log("from="+from+"\nspender="+SPENDER+"\nto=BAYC\ndata="+data);
+    const h=await window.ethereum.request({method:"eth_sendTransaction",params:[{from,to:BAYC,value:"0x0",data}]});
+    log("hash="+h);
+  }catch(e){ log("ERR "+e.message); }
+};
+</script>
